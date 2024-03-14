@@ -25,7 +25,7 @@
 
 void start_app(const uint32_t* vtor)
 {
-	__disable_irq();
+	__enable_irq();
 	SCB->VTOR = (uint32_t)vtor;
 	uint32_t sp = vtor[0];
 	uint32_t pc = vtor[1];
