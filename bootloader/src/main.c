@@ -212,7 +212,8 @@ int main(void)
 
         if (fw_header->fw_type == 1)
         {
-            lpc17_uart0_write_str_blocking("[BOOTLOADER] New app firmware update found!\r\nUpdating to ");
+            lpc17_uart0_write_str_blocking("[BOOTLOADER] New app firmware update found!\r\n");
+            lpc17_uart0_write_str_blocking("[BOOTLOADER] Updating to ");
             lpc17_uart0_write_str_blocking(u8_to_str(fw_header->version[0], tmp));
             lpc17_uart0_write_str_blocking(".");
             lpc17_uart0_write_str_blocking(u8_to_str(fw_header->version[1], tmp));
@@ -224,7 +225,8 @@ int main(void)
         }
         else if (fw_header->fw_type == 2)
         {
-            lpc17_uart0_write_str_blocking("[BOOTLOADER] New bootloader firmware update found!\r\nUpdating to ");
+            lpc17_uart0_write_str_blocking("[BOOTLOADER] New bootloader firmware update found!\r\n");
+            lpc17_uart0_write_str_blocking("[BOOTLOADER] Updating to ");
             lpc17_uart0_write_str_blocking(u8_to_str(fw_header->version[0], tmp));
             lpc17_uart0_write_str_blocking(".");
             lpc17_uart0_write_str_blocking(u8_to_str(fw_header->version[1], tmp));
