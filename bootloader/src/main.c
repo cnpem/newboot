@@ -240,9 +240,11 @@ int main(void)
         {
             lpc17_uart0_write_str_blocking("[BOOTLOADER] ERROR: Unknown fw_type ");
             lpc17_uart0_write_str_blocking(u8_to_str(fw_header->fw_type, tmp));
-            lpc17_uart0_write_str_blocking(" !\r\n Jumping to application code...\r\n");
+            lpc17_uart0_write_str_blocking(" !\r\n");
         }
     }
+
+    lpc17_uart0_write_str_blocking("[BOOTLOADER] Jumping to application code\r\n");
 
     /*
      * Jump to application code
